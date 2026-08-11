@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun, Belva Nidya Cahyana! ❤️</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              serif: ['"Playfair Display"', 'serif'],
+              cursive: ['"Sacramento"', 'cursive'],
+            },
+            colors: {
+              rose: {
+                50: '#fff1f2',
+                100: '#ffe4e6',
+                200: '#fecdd3',
+                300: '#fda4af',
+                400: '#fb7185',
+                500: '#f43f5e',
+                600: '#e11d48',
+                700: '#be123c',
+                800: '#9f1239',
+                900: '#881337',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- React 18 & ReactDOM 18 -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(5deg); }
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+      @keyframes flame {
+        0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+        50% { transform: scale(1.15) rotate(2deg); opacity: 1; }
+      }
+      .animate-flame {
+        animation: flame 0.6s infinite alternate ease-in-out;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(244, 63, 94, 0.05);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(244, 63, 94, 0.3);
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body class="bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50 text-slate-800 min-h-screen font-sans selection:bg-rose-200 selection:text-rose-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useRef } = React;
+
+      // Romantic Web Audio Synthesizer for instrumental piano melody
+      class RomanticSynthPlayer {
+        constructor() {
+          this.audioCtx = null;
+          this.isPlaying = false;
+          this.timerId = null;
+          this.noteIndex = 0;
+        }
+
+        init() {
+          if (!this.audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            this.audioCtx = new AudioContext();
+          }
+          if (this.audioCtx.state === 'suspended') {
+            this.audioCtx.resume();
+          }
+        }
+
+        playTone(freq, duration, delay = 0) {
+          if (!this.audioCtx) return;
+          const now = this.audioCtx.currentTime + delay;
+          const osc = this.audioCtx.createOscillator();
+          const gain = this.audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration);
+        }
+
+        start() {
+          this.init();
+          if (this.isPlaying) return;
+          this.isPlaying = true;
+
+          // Gentle romantic melody notes (Frequencies in Hz)
+          const melody = [
+            261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63,
+            293.66, 349.23, 440.00, 523.25, 493.88, 440.00, 392.00,
+            261.63, 329.63, 392.00, 523.25, 587.33, 523.25, 440.00,
+            392.00, 349.23, 329.63, 293.66, 261.63
+          ];
+
+          this.timerId = setInterval(() => {
+            if (!this.isPlaying) return;
+            const freq = melody[this.noteIndex % melody.length];
+            this.playTone(freq, 1.8);
+            // Soft harmony chord note
+            if (this.noteIndex % 2 === 0) {
+              this.playTone(freq * 0.5, 2.2, 0.05);
+            }
+            this.noteIndex++;
+          }, 650);
+        }
+
+        stop() {
+          this.isPlaying = false;
+          if (this.timerId) {
+            clearInterval(this.timerId);
+            this.timerId = null;
+          }
+        }
+      }
+
+      const romanticSynth = new RomanticSynthPlayer();
+
+      // Initial Default Data
+      const INITIAL_DATA = {
+        partnerName: 'Belva Nidya Cahyana',
+        nickname: 'Sayangku',
+        birthDate: '11 Agustus 2026',
+        senderName: 'Seseorang Yang Sangat Mencintaimu ❤️',
+        bannerTitle: 'Selamat Ulang Tahun, Sayangku!',
+        bannerSubtitle: 'Setiap detik bersamamu adalah anugerah terindah dalam hidupku. Terima kasih telah hadir dan menerangi duniaku.',
+        loveLetterText: `Untuk Sayangku yang Paling Berharga,
+
+Hari ini adalah hari yang paling aku tunggu karena aku bisa mengucap kebahagian seseorang yang berarti segalanya bagiku.
+
+Semogaa hari ini memberikanmu banyak kebahagiaan, seperti kamu memberikan kebahagiaan dalam hidupku setiap saat. dengan usiamu yang sekarang semoga kepribadian mu jauh lebih baik daripada yang sebelumnya yaa. Aku bingung harus mendeskripsikan gimana lagi tentang dirimu pokoknya jadilah wanita yang berguna bagi sesama yaa cantikkkk🥺🤍🤍🤍.
+
+Maaff kalo kamu harus ketemu cowok yang kaya aku, yang jauh dari kata sempurna😌🥺, yang sering bikin kamu marah, kurang peka, nggak romantis, aku minta maaf yaaa🥺🥺.
+Aku juga berpesan buat kamu, tolong dijaga sholatnya ya. Karena seberat apapun masalahnya kalo dekat sama sang pencipta pasti bakal terasa mudah untuk dilalui☺️🤍🤍
+Maaf juga jika tidak bisa merayakan langsung dihadapanmu, tapi segenap hati mengucapkan selamat bertambah usia wanita favoritku
+I have no better gift to give you on this special day than my endless love💝💝💝💝💝🤍🤍🤍🤍
+
+Dengan seluruh cintaku,
+Yang Selalu Mencintaimu`,
+  
+      const SONGS = [
+        {
+          id: 'synth_piano',
+          title: 'Melodi Cinta Romantis (Piano Instrumental)',
+          artist: 'Harmoni Kasih Spesial',
+          isSynthetic: true
+        },
+        {
+          id: 'acoustic_love',
+          title: 'Petikan Gitar Kasih Sayang',
+          artist: 'Melodi Romantis Akustik',
+          url: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=sweet-romantic-acoustic-guitar-112760.mp3'
+        },
+        {
+          id: 'gentle_piano',
+          title: 'Kenangan Manis Bersamamu (Piano Soft)',
+          artist: 'Alunan Kasih Pasangan',
+          url: 'https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=romantic-piano-10819.mp3'
+        }
+      ];
+
+      // --- Floating Hearts Background Component ---
+      const FloatingHearts = () => {
+        const hearts = Array.from({ length: 18 }, (_, i) => ({
+          id: i,
+          left: Math.random() * 100,
+          size: Math.random() * 20 + 12,
+          duration: Math.random() * 10 + 8,
+          delay: Math.random() * 5,
+        }));
+
+        return (
+          <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+            {hearts.map((h) => (
+              <div
+                key={h.id}
+                className="absolute text-rose-300/40 animate-float opacity-70"
+                style={{
+                  left: `${h.left}%`,
+                  bottom: `-10%`,
+                  fontSize: `${h.size}px`,
+                  animationDuration: `${h.duration}s`,
+                  animationDelay: `${h.delay}s`,
+                }}
+              >
+                ❤️
+              </div>
+            ))}
+          </div>
+        );
+      };
+
+      // --- Main App Component ---
+      function App() {
+        const [config, setConfig] = useState(INITIAL_DATA);
+        const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+        const [activeSong, setActiveSong] = useState(SONGS[0]);
+        const [showEnvelopeModal, setShowEnvelopeModal] = useState(true);
+        const [showCustomizer, setShowCustomizer] = useState(false);
+        const [showAiModal, setShowAiModal] = useState(false);
+        const [selectedPhoto, setSelectedPhoto] = useState(null);
+        const [copiedToast, setCopiedToast] = useState(false);
+        const audioRef = useRef(null);
+
+        // Music player handler
+        const toggleMusic = () => {
+          if (isPlayingMusic) {
+            if (activeSong.isSynthetic) {
+              romanticSynth.stop();
+            } else if (audioRef.current) {
+              audioRef.current.pause();
+            }
+            setIsPlayingMusic(false);
+          } else {
+            if (activeSong.isSynthetic) {
+              romanticSynth.start();
+            } else if (audioRef.current) {
+              audioRef.current.play().catch(() => {});
+            }
+            setIsPlayingMusic(true);
+          }
+        };
+
+        const changeSong = (song) => {
+          setActiveSong(song);
+          if (isPlayingMusic) {
+            romanticSynth.stop();
+            if (audioRef.current) audioRef.current.pause();
+
+            if (song.isSynthetic) {
+              romanticSynth.start();
+            } else {
+              setTimeout(() => {
+                if (audioRef.current) {
+                  audioRef.current.src = song.url;
+                  audioRef.current.play().catch(() => {});
+                }
+              }, 100);
+            }
+          }
+        };
+
+        // Candle blowing handler
+        const handleBlowCandle = () => {
+          setConfig(prev => ({ ...prev, isCandleBlown: true }));
+          if (window.confetti) {
+            window.confetti({
+              particleCount: 120,
+              spread: 80,
+              origin: { y: 0.6 }
+            });
+          }
+        };
+
+        const handleShare = () => {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href);
+            setCopiedToast(true);
+            setTimeout(() => setCopiedToast(false), 3000);
+          }
+        };
+
+        return (
+          <div className="relative min-h-screen pb-20">
+            <FloatingHearts />
+
+            <audio ref={audioRef} loop src={activeSong.url} />
+
+            {/* Top Navigation Bar */}
+            <header className="sticky top-0 z-40 backdrop-blur-md bg-white/70 border-b border-rose-100/80 px-4 py-3 shadow-sm">
+              <div className="max-w-5xl mx-auto flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-rose-500 to-pink-400 flex items-center justify-center text-white shadow-md">
+                    ❤️
+                  </div>
+                  <div>
+                    <h1 className="font-serif font-bold text-sm sm:text-base text-slate-800 leading-tight">
+                      {config.partnerName}
+                    </h1>
+                    <p className="text-[11px] text-rose-500 font-medium">
+                      Special Birthday Gift ✨
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {/* Music Button */}
+                  <button
+                    onClick={toggleMusic}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm ${
+                      isPlayingMusic
+                        ? 'bg-rose-500 text-white animate-pulse'
+                        : 'bg-rose-100 text-rose-700 hover:bg-rose-200'
+                    }`}
+                  >
+                    <span>{isPlayingMusic ? '🎵 Musik On' : '🔇 Play Musik'}</span>
+                  </button>
+
+                  {/* Share Button */}
+                  <button
+                    onClick={handleShare}
+                    className="p-2 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 transition-all"
+                    title="Bagikan Tautan"
+                  >
+                    🔗
+                  </button>
+
+                  {/* Settings Button */}
+                  <button
+                    onClick={() => setShowCustomizer(true)}
+                    className="p-2 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 transition-all"
+                    title="Edit Nama & Pesan"
+                  >
+                    ⚙️
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            {/* Toast Notification */}
+            {copiedToast && (
+              <div className="fixed top-16 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-medium shadow-xl flex items-center gap-2">
+                ✨ Link berhasil disalin! Kirimkan ke pasanganmu.
+              </div>
+            )}
+
+            {/* Envelope Opening Banner / Modal */}
+            {showEnvelopeModal && (
+              <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl border border-rose-100 space-y-6 transform animate-bounce-short">
+                  <div className="w-20 h-20 mx-auto rounded-full bg-rose-100 flex items-center justify-center text-4xl shadow-inner">
+                    💌
+                  </div>
+                  <div className="space-y-2">
+                    <span className="inline-block px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-bold uppercase tracking-wider">
+                      Undangan Ulang Tahun Spesial
+                    </span>
+                    <h2 className="text-2xl font-serif font-bold text-slate-900">
+                      Untuk {config.partnerName}
+                    </h2>
+                    <p className="text-sm text-slate-600 font-light">
+                      Sebuah kejutan manis telah disiapkan khusus untuk merayakan hari kelahiranmu yang indah.
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      setShowEnvelopeModal(false);
+                      if (!isPlayingMusic) toggleMusic();
+                    }}
+                    className="w-full py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-sm shadow-lg hover:shadow-rose-300/50 transition-all transform active:scale-95"
+                  >
+                    Buka Kejutan Ulang Tahun 🎉
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Main Content */}
+            <main className="max-w-4xl mx-auto px-4 pt-8 space-y-12">
+              
+              {/* Hero Banner Section */}
+              <section className="text-center space-y-4 pt-4">
+                <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold tracking-wider uppercase shadow-sm">
+                  ✨ {config.birthDate} ✨
+                </div>
+                
+                <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-slate-900 tracking-tight leading-tight">
+                  {config.bannerTitle}
+                </h1>
+                
+                <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base leading-relaxed font-light">
+                  {config.bannerSubtitle}
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-medium">
+                  <a
+                    href="#kue-ulang-tahun"
+                    className="px-5 py-2.5 rounded-full bg-rose-500 text-white font-bold shadow-md hover:bg-rose-600 transition-all flex items-center gap-2"
+                  >
+                    🎂 Tiup Lilin
+                  </a>
+                  <a
+                    href="#foto-kenangan"
+                    className="px-5 py-2.5 rounded-full bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 transition-all flex items-center gap-2"
+                  >
+                    📷 Foto Kenangan
+                  </a>
+                  <a
+                    href="#surat-cinta"
+                    className="px-5 py-2.5 rounded-full bg-pink-100 text-pink-700 hover:bg-pink-200 transition-all flex items-center gap-2"
+                  >
+                    💌 Surat Cinta
+                  </a>
+                </div>
+              </section>
+
+              {/* 1. Interactive Birthday Cake Section */}
+              <section id="kue-ulang-tahun" className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-rose-100 text-center space-y-6">
+                <div className="space-y-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-rose-500">Momen Spesial</span>
+                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+                    Tiup Lilin Ulang Tahun
+                  </h2>
+                  <p className="text-slate-500 text-xs sm:text-sm font-light">
+                    Buat harapan terindahmu di dalam hati, lalu klik tombol untuk meniup lilinnya!
+                  </p>
+                </div>
+
+                {/* Cute Cake Illustration */}
+                <div className="relative py-6 max-w-xs mx-auto">
+                  <div className="relative w-48 h-48 mx-auto flex flex-col items-center justify-end">
+                    
+                    {/* Candle Flame */}
+                    <div className="relative mb-2 flex flex-col items-center">
+                      {!config.isCandleBlown ? (
+                        <div className="w-5 h-8 bg-gradient-to-t from-amber-500 via-yellow-400 to-white rounded-full animate-flame shadow-[0_0_20px_#f59e0b] cursor-pointer" onClick={handleBlowCandle} title="Klik untuk tiup"></div>
+                      ) : (
+                        <div className="text-xs font-bold text-slate-400 animate-pulse">
+                          💨 *ssshh* LILIN MATI
+                        </div>
+                      )}
+                      <div className="w-1.5 h-6 bg-slate-700 rounded-t-sm"></div>
+                    </div>
+
+                    {/* Cake Layers */}
+                    <div className="w-36 h-12 bg-gradient-to-r from-pink-300 via-rose-300 to-pink-300 rounded-t-2xl border-b-4 border-rose-400 relative overflow-hidden flex items-center justify-center shadow-md">
+                      <span className="text-xs font-bold text-rose-800">🍓 {config.nickname} 🍓</span>
+                    </div>
+                    <div className="w-48 h-16 bg-gradient-to-r from-amber-100 via-rose-100 to-amber-100 rounded-b-2xl border-t-2 border-white relative shadow-lg flex items-center justify-around px-4">
+                      <span>🕯️</span>
+                      <span>🎂</span>
+                      <span>🕯️</span>
+                    </div>
+                    
+                    {/* Plate */}
+                    <div className="w-56 h-4 bg-slate-200 rounded-full shadow-md mt-1 border border-slate-300"></div>
+                  </div>
+                </div>
+
+                <div>
+                  {!config.isCandleBlown ? (
+                    <button
+                      onClick={handleBlowCandle}
+                      className="px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-bold text-sm shadow-lg hover:shadow-rose-300/50 hover:scale-105 transition-all"
+                    >
+                      💨 Tiup Lilin Sekarang!
+                    </button>
+                  ) : (
+                    <div className="p-4 bg-rose-50 rounded-2xl border border-rose-200 max-w-md mx-auto space-y-2">
+                      <p className="text-rose-700 font-bold text-sm">
+                        🎉 Yeay! Lilin telah ditiup!
+                      </p>
+                      <p className="text-slate-600 text-xs leading-relaxed font-light">
+                        Semoga semua harapan, doa, dan cita-citamu dikabulkan oleh Sang Pencipta.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              {/* 2. Photo Gallery Section */}
+              <section id="foto-kenangan" className="space-y-6">
+                <div className="text-center space-y-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-rose-500">Galeri Kenangan</span>
+                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+                    Momen Indah Bersamamu
+                  </h2>
+                  <p className="text-slate-500 text-xs sm:text-sm font-light">
+                    Setiap foto menyimpan cerita manis dan tawa yang paling berharga.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {config.photos.map((photo) => (
+                    <div
+                      key={photo.id}
+                      onClick={() => setSelectedPhoto(photo)}
+                      className="bg-white p-4 rounded-2xl shadow-lg border border-rose-100 hover:shadow-xl transition-all cursor-pointer transform hover:-translate-y-1 group"
+                    >
+                      <div className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 relative">
+                        <img
+                          src={photo.url}
+                          alt={photo.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          onError={(e) => {
+                            e.target.src = 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=800&auto=format&fit=crop';
+                          }}
+                        />
+                        <span className="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-md text-white text-[10px] rounded-full">
+                          📍 {photo.location}
+                        </span>
+                      </div>
+                      <div className="mt-3 space-y-1">
+                        <div className="flex items-center justify-between">
+                          <h3 className="font-serif font-bold text-base text-slate-800">
+                            {photo.title}
+                          </h3>
+                          <span className="text-xs text-rose-500 font-medium">❤️</span>
+                        </div>
+                        <p className="text-xs text-slate-500 line-clamp-2 font-light">
+                          {photo.caption}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* 3. Love Letter Section */}
+              <section id="surat-cinta" className="bg-[#fffdfa] rounded-3xl p-6 sm:p-12 shadow-2xl border-2 border-amber-200/80 space-y-6 relative overflow-hidden">
+                <div className="absolute -top-10 -right-10 w-32 h-32 bg-rose-100 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div className="flex items-center justify-between border-b border-amber-200/60 pb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">✉️</span>
+                    <div>
+                      <h2 className="font-serif font-bold text-xl text-slate-900">Surat Cinta Spesial</h2>
+                      <p className="text-xs text-amber-700">Ditulis khusus untuk {config.partnerName}</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setShowAiModal(true)}
+                    className="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold hover:bg-amber-200 transition-all flex items-center gap-1"
+                  >
+                    ✨ AI Wish Generator
+                  </button>
+                </div>
+
+                <div className="prose prose-slate max-w-none text-slate-800 font-sans text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                  {config.loveLetterText}
+                </div>
+
+                <div className="pt-6 border-t border-amber-200/60 text-right space-y-1">
+                  <p className="font-cursive text-2xl text-rose-700">
+                    {config.senderName}
+                  </p>
+                </div>
+              </section>
+
+            </main>
+
+            {/* Photo Modal */}
+            {selectedPhoto && (
+              <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setSelectedPhoto(null)}>
+                <div className="bg-white rounded-3xl p-4 sm:p-6 max-w-lg w-full space-y-4 shadow-2xl" onClick={e => e.stopPropagation()}>
+                  <img src={selectedPhoto.url} alt={selectedPhoto.title} className="w-full h-72 object-cover rounded-2xl" />
+                  <div className="space-y-2">
+                    <h3 className="font-serif font-bold text-lg text-slate-900">{selectedPhoto.title}</h3>
+                    <p className="text-xs text-rose-500 font-medium">📍 {selectedPhoto.location} • 📅 {selectedPhoto.date}</p>
+                    <p className="text-sm text-slate-600 font-light leading-relaxed">{selectedPhoto.caption}</p>
+                  </div>
+                  <button onClick={() => setSelectedPhoto(null)} className="w-full py-2.5 bg-slate-100 text-slate-700 font-bold text-xs rounded-full hover:bg-slate-200">
+                    Tutup Modal
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Customizer Modal */}
+            {showCustomizer && (
+              <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
+                  <h3 className="font-serif font-bold text-xl text-slate-900">Edit Data Pesan & Nama</h3>
+                  
+                  <div className="space-y-3 text-xs">
+                    <div>
+                      <label className="block font-bold mb-1 text-slate-700">Nama Pasangan:</label>
+                      <input
+                        type="text"
+                        value={config.partnerName}
+                        onChange={(e) => setConfig({ ...config, partnerName: e.target.value })}
+                        className="w-full p-2.5 border rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold mb-1 text-slate-700">Panggilan Sayang:</label>
+                      <input
+                        type="text"
+                        value={config.nickname}
+                        onChange={(e) => setConfig({ ...config, nickname: e.target.value })}
+                        className="w-full p-2.5 border rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold mb-1 text-slate-700">Tanggal Ulang Tahun:</label>
+                      <input
+                        type="text"
+                        value={config.birthDate}
+                        onChange={(e) => setConfig({ ...config, birthDate: e.target.value })}
+                        className="w-full p-2.5 border rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold mb-1 text-slate-700">Isi Surat Cinta:</label>
+                      <textarea
+                        rows={8}
+                        value={config.loveLetterText}
+                        onChange={(e) => setConfig({ ...config, loveLetterText: e.target.value })}
+                        className="w-full p-2.5 border rounded-xl font-sans"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setShowCustomizer(false)}
+                    className="w-full py-3 bg-rose-500 text-white font-bold text-xs rounded-full shadow-md hover:bg-rose-600"
+                  >
+                    Simpan Perubahan
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* AI Wish Generator Modal */}
+            {showAiModal && (
+              <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl">
+                  <h3 className="font-serif font-bold text-xl text-slate-900">Buat Ucapan Romantis AI</h3>
+                  <p className="text-xs text-slate-500 font-light">
+                    Gunakan kecerdasan AI Gemini untuk membuat surat cinta puitis baru secara otomatis.
+                  </p>
+
+                  <button
+                    onClick={async () => {
+                      try {
+                        const res = await fetch('/api/generate-wish', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            partnerName: config.partnerName,
+                            nickname: config.nickname,
+                            tone: 'Sangat Romantis & Puitis'
+                          })
+                        });
+                        const data = await res.json();
+                        if (data.wishText) {
+                          setConfig(prev => ({ ...prev, loveLetterText: data.wishText }));
+                          setShowAiModal(false);
+                        }
+                      } catch (err) {
+                        alert('Gagal membuat ucapan AI.');
+                      }
+                    }}
+                    className="w-full py-3 bg-amber-500 text-white font-bold text-xs rounded-full shadow-md hover:bg-amber-600"
+                  >
+                    ✨ Generasikan Surat Cinta Puitis
+                  </button>
+
+                  <button
+                    onClick={() => setShowAiModal(false)}
+                    className="w-full py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-full hover:bg-slate-200"
+                  >
+                    Batal
+                  </button>
+                </div>
+              </div>
+            )}
+
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
